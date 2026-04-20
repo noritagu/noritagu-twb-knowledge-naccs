@@ -1,0 +1,601 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3章 中古車輸出業界とNACCS</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --bg-code: #F4F3EF;
+  --text-primary: #1A1A18;
+  --text-secondary: #5C5B56;
+  --text-tertiary: #8A8983;
+  --border: #E3E2DC;
+  --border-light: #EEEDEA;
+  --accent-blue: #185FA5;
+  --accent-blue-bg: #E6F1FB;
+  --accent-teal: #0F6E56;
+  --accent-teal-bg: #E1F5EE;
+  --accent-coral: #993C1D;
+  --accent-coral-bg: #FAECE7;
+  --accent-amber: #854F0B;
+  --accent-amber-bg: #FAEEDA;
+  --accent-gray: #5F5E5A;
+  --accent-gray-bg: #F1EFE8;
+  --font-sans: 'Noto Sans JP', sans-serif;
+  --font-serif: 'Noto Serif JP', serif;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.85;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+.page-wrapper { max-width: 820px; margin: 0 auto; padding: 60px 24px 100px; }
+.hero { text-align: center; padding: 64px 0 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+.hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-teal); margin-bottom: 16px; }
+.hero h1 { font-family: var(--font-serif); font-size: clamp(28px, 5vw, 40px); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+.hero-sub { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+.hero-meta { margin-top: 20px; font-size: 12px; color: var(--text-tertiary); padding: 12px 20px; background: var(--bg-code); border-radius: var(--radius-sm); display: inline-block; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: -24px 0 40px; }
+.site-nav a { font-size: 13px; color: var(--accent-blue); background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 6px 12px; text-decoration: none; box-shadow: var(--shadow-sm); }
+.site-nav a:hover { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
+.card-grid { display: grid; gap: 16px; margin: 32px 0; }
+.chapter-card { display: block; background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-teal); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; }
+.chapter-card:hover { box-shadow: var(--shadow-md); border-left-color: var(--accent-blue); }
+.chapter-card .label { font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.45; margin-bottom: 8px; }
+.chapter-card .summary { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+.chapter-card .file { color: var(--text-tertiary); font-size: 12px; margin-top: 10px; }
+.document > h1:first-child { font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); line-height: 1.4; }
+h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; margin: 56px 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); line-height: 1.4; }
+h3 { font-size: 17px; font-weight: 700; margin: 28px 0 10px; color: var(--text-primary); }
+h4 { font-size: 15px; font-weight: 700; margin: 22px 0 8px; color: var(--text-secondary); }
+p { margin-bottom: 14px; color: var(--text-primary); }
+ul, ol { padding-left: 1.4em; margin-bottom: 14px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--accent-teal); }
+a { color: var(--accent-blue); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { border-color: var(--accent-blue); }
+strong { font-weight: 700; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+.table-wrap { overflow-x: auto; margin: 20px 0 28px; border-radius: var(--radius); border: 1px solid var(--border-light); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead { background: var(--bg-code); }
+th { text-align: left; padding: 12px 16px; font-weight: 700; font-size: 12px; letter-spacing: .04em; color: var(--text-secondary); border-bottom: 2px solid var(--border); white-space: nowrap; }
+td { padding: 12px 16px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.7; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--bg-code); }
+pre { background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-gray); border-radius: var(--radius); color: var(--text-secondary); padding: 18px 20px; margin: 20px 0 28px; overflow-x: auto; font-size: 13px; line-height: 1.65; box-shadow: var(--shadow-sm); }
+code { font-family: Consolas, 'SFMono-Regular', monospace; font-size: .92em; }
+:not(pre) > code { background: var(--bg-code); border: 1px solid var(--border-light); border-radius: 5px; padding: .08em .35em; }
+blockquote { margin: 20px 0; padding: 16px 20px; border-left: 4px solid var(--accent-teal); background: var(--accent-teal-bg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-secondary); }
+.pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); }
+.pager a { flex: 1; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 12px 14px; box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.6; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; color: var(--accent-teal); }
+.footer { margin-top: 56px; padding: 16px 20px; background: var(--bg-code); border-radius: var(--radius-sm); font-size: 12.5px; color: var(--text-tertiary); line-height: 1.7; text-align: center; }
+@media (max-width: 600px) {
+  .page-wrapper { padding: 32px 16px 60px; }
+  .hero { padding: 40px 0 36px; }
+  h2 { font-size: 20px; }
+  .pager { flex-direction: column; }
+  .pager a.next { text-align: left; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff; font-size: 12px; }
+  .page-wrapper { max-width: none; padding: 0; }
+  .site-nav, .pager { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; page-break-inside: avoid; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  a { color: inherit; text-decoration: none; border-bottom: none; }
+}
+.site-nav a.current { background: var(--accent-teal-bg); color: var(--accent-teal); border-color: var(--accent-teal-bg); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+<header class="hero">
+  <div class="hero-label">TWB Internal Knowledge — Trade Operations and NACCS</div>
+  <h1>第3章 中古車輸出業界とNACCS</h1>
+  <p class="hero-sub">中古車輸出の業務特性、申告項目、MOTAS連携、関係者構造を整理。</p>
+  <div class="hero-meta">作成：株式会社TWB　/　作成日：2026年4月</div>
+</header>
+<nav class="site-nav">
+<a href="index.html">トップ</a>
+<a href="00_cover.html">表紙と目次</a>
+<a href="01_naccs.html">第1章 NACCSの基礎</a>
+<a href="02_trade_naccs.html">第2章 貿易実務とNACCSの関係</a>
+<a class="current" href="03_usedcar_naccs.html">第3章 中古車輸出業界とNACCS</a>
+<a href="04_system_design.html">第4章 貿易関連システムの設計論点</a>
+</nav>
+<main class="document">
+<h1 id="第3章-中古車輸出業界とnaccs">第3章 中古車輸出業界とNACCS</h1>
+<p>本章は、貿易実務の一類型として中古車輸出業界を取り上げ、一般論としての輸出業務との差異、および中古車輸出特有の業務・制度・NACCS利用ポイントを整理する。</p>
+<hr />
+<h2 id="中古車輸出業界の業務特性">3-1 中古車輸出業界の業務特性</h2>
+<h3 id="中古車輸出の概要">3-1-1 中古車輸出の概要</h3>
+<p>中古車輸出とは、日本国内で登録された中古自動車を、抹消登録のうえ海外へ輸出する業務である。日本は世界有数の中古車輸出国であり、主要仕向地はアフリカ(ケニア、タンザニア、モザンビーク等)、中東・ロシア(UAE、ロシア、グルジア等)、東南アジア(ミャンマー、スリランカ等)、中南米(チリ、ボリビア等)、オセアニア(ニュージーランド等)に広がる。</p>
+<h3 id="中古車輸出業界の主要プレイヤー">3-1-2
+中古車輸出業界の主要プレイヤー</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>プレイヤー</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>輸出事業者</td>
+<td>中古車を買い取り、または委託を受けて輸出する事業者</td>
+</tr>
+<tr>
+<td>オークション会場</td>
+<td>中古車の競りを実施する事業者(USS・TAA・JU等)</td>
+</tr>
+<tr>
+<td>中古車ターミナル運営者</td>
+<td>港湾近辺で中古車の保管・点検・通関準備を行う事業者</td>
+</tr>
+<tr>
+<td>船舶代理店</td>
+<td>船会社の代理として港湾業務・NACCS登録を実施</td>
+</tr>
+<tr>
+<td>通関業者</td>
+<td>税関手続き代行</td>
+</tr>
+<tr>
+<td>船会社</td>
+<td>自動車専用船(PCC)・在来船・コンテナ船による海上輸送</td>
+</tr>
+<tr>
+<td>陸送業者</td>
+<td>オークション会場や買取地点からターミナルへの陸送</td>
+</tr>
+<tr>
+<td>検査機関</td>
+<td>輸出前検査(JEVIC・JAAI等、仕向地要求時)</td>
+</tr>
+<tr>
+<td>貿易商社</td>
+<td>海外バイヤーと国内輸出事業者の仲介</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="中古車輸出業界の特殊性">3-1-3 中古車輸出業界の特殊性</h3>
+<p>中古車輸出は、一般的な貿易業務と比べて以下の特殊性をもつ。</p>
+<h4 id="台1台が異なる個別性">(1) 1台1台が異なる個別性</h4>
+<p>中古車は、同一車種・同一年式であっても、走行距離・装備・状態・修復歴・車検残期間等が個別に異なる。このため、<strong>貨物単位の情報管理は「台数」ではなく「車両1台ごと」</strong>となる。車台番号(VIN)・登録番号・型式指定番号・類別区分番号などの車両個別情報が、業務の基本単位になる。</p>
+<h4 id="抹消登録を介在させる必要性">(2) 抹消登録を介在させる必要性</h4>
+<p>日本国内で登録されている自動車を輸出するためには、運輸支局で<strong>輸出抹消登録</strong>を行う必要がある。これは国土交通省のMOTASシステムで処理される手続きである。抹消登録なしには輸出申告ができない。</p>
+<h4 id="仕向地ごとの規制の違い">(3) 仕向地ごとの規制の違い</h4>
+<p>中古車は、仕向地国ごとに異なる輸入規制が存在する。年式規制(例：5年以上の車両は輸入禁止)、排ガス規制、右ハンドル規制、特定車種の禁輸、輸出前検査の要否などが国ごとに異なり、<strong>仕向地を決めた時点で輸出可能な車両条件が絞られる</strong>。</p>
+<h4 id="リサイクル料金の還付">(4) リサイクル料金の還付</h4>
+<p>日本の自動車には、購入時に自動車リサイクル料金が預託されている。輸出時にはこの預託金の還付を受けることができる(自動車リサイクル法)。還付手続きは自動車リサイクル促進センターを通じて行われ、抹消登録情報と連動する。</p>
+<h4 id="多数の小ロット取引">(5) 多数の小ロット取引</h4>
+<p>中古車輸出は、1回の船積で1台〜数百台規模まで変動する。大手ディーラーの一括取引もあれば、個人輸出事業者の少量取引も多く、<strong>取引の小ロット性と高頻度性</strong>が特徴である。</p>
+<h4 id="保税地域での滞留">(6) 保税地域での滞留</h4>
+<p>輸出前の中古車は、港湾近辺の保税地域(中古車ターミナル)に保管される。仕向地バイヤーとのマッチング・船積スケジュール調整・必要書類準備のため、<strong>数日〜数週間単位の保税滞留</strong>が発生する。</p>
+<hr />
+<h2 id="中古車輸出業務フローとnaccsの接点">3-2
+中古車輸出業務フローとNACCSの接点</h2>
+<h3 id="中古車輸出の業務フロー">3-2-1 中古車輸出の業務フロー</h3>
+<p>中古車輸出の一般的な業務フローは以下の通りである。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>フェーズ</th>
+<th>主な業務</th>
+<th>NACCS業務コード</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①車両調達</td>
+<td>オークション落札・買取・業販取引</td>
+<td>(該当なし)</td>
+</tr>
+<tr>
+<td>②陸送</td>
+<td>調達地点からターミナルへの陸送</td>
+<td>(該当なし)</td>
+</tr>
+<tr>
+<td>③車両点検</td>
+<td>外装・内装・走行距離・車台番号等の確認</td>
+<td>(該当なし)</td>
+</tr>
+<tr>
+<td>④抹消登録</td>
+<td>運輸支局での輸出抹消登録(MOTAS)</td>
+<td>(NACCS経由で参照可能)</td>
+</tr>
+<tr>
+<td>⑤仕向地決定</td>
+<td>バイヤー確定、仕向地ごとの規制確認</td>
+<td>(該当なし)</td>
+</tr>
+<tr>
+<td>⑥書類作成</td>
+<td>インボイス・パッキングリスト・B/Lの準備</td>
+<td>IVA、PKL、BOA</td>
+</tr>
+<tr>
+<td>⑦保税搬入</td>
+<td>保税地域への搬入</td>
+<td>保税搬入情報登録</td>
+</tr>
+<tr>
+<td>⑧輸出申告</td>
+<td>通関業者経由での輸出申告</td>
+<td>ECR、EDA</td>
+</tr>
+<tr>
+<td>⑨税関許可</td>
+<td>税関審査・輸出許可</td>
+<td>(許可情報がNACCS上に反映)</td>
+</tr>
+<tr>
+<td>⑩船積</td>
+<td>本船への積込、船積確認</td>
+<td>CKO、VBX</td>
+</tr>
+<tr>
+<td>⑪出港</td>
+<td>出港届、積荷目録登録</td>
+<td>VPX、APL</td>
+</tr>
+<tr>
+<td>⑫リサイクル料還付申請</td>
+<td>自動車リサイクル促進センターへの還付申請</td>
+<td>(NACCS外、別システム)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="naccsが関わるポイント">3-2-2 NACCSが関わるポイント</h3>
+<p>上記フローのうち、NACCSが直接関わるのは④(参照のみ)、⑥〜⑪である。</p>
+<h4 id="抹消登録情報の参照④">(1) 抹消登録情報の参照(④)</h4>
+<p>輸出抹消登録はMOTASで処理されるが、NACCSはMOTASと連携しており、<strong>輸出申告時に抹消登録情報が自動参照される</strong>。紙の抹消登録証明書を税関に提出する必要がなくなり、NACCS上の電子情報で申告が完結する。</p>
+<h4 id="書類情報の登録⑥">(2) 書類情報の登録(⑥)</h4>
+<p>インボイス・パッキングリスト・B/L情報をNACCSに登録する。中古車輸出の場合、<strong>1台ごとの車両情報(車台番号・型式・年式・走行距離・価格)</strong>がインボイスの明細として記載される。</p>
+<h4 id="保税搬入輸出申告⑦⑧">(3) 保税搬入・輸出申告(⑦⑧)</h4>
+<p>中古車ターミナル(保税地域)への搬入情報がNACCSに登録され、その情報をもとに輸出申告が行われる。</p>
+<h4 id="船積出港⑩⑪">(4) 船積・出港(⑩⑪)</h4>
+<p>コンテナ輸送の場合はCKO(コンテナ情報登録)、自動車専用船(PCC)輸送の場合は車両1台ごとの船積確認が行われる。積荷目録(APL)として、本船に積載される全車両の情報がまとめて登録される。</p>
+<h3 id="業務フェーズ間の情報継承">3-2-3 業務フェーズ間の情報継承</h3>
+<p>中古車輸出業務では、<strong>車両調達時に取得した車両情報が、全フェーズを貫いて継承される</strong>。車台番号(VIN)が業務全体のキーとなり、以下の情報が紐付けられる。</p>
+<pre><code>車両調達
+  └─ 車台番号・登録番号・型式・年式・走行距離等
+    ↓
+ターミナル搬入
+  └─ 保管場所・点検結果・写真等
+    ↓
+抹消登録
+  └─ 抹消日・抹消番号等
+    ↓
+書類作成
+  └─ インボイス明細・B/L明細
+    ↓
+輸出申告
+  └─ 申告番号・品目コード・統計品目番号等
+    ↓
+船積
+  └─ 本船名・航海番号・船積日
+    ↓
+リサイクル料還付
+  └─ 還付申請番号・還付額</code></pre>
+<p>車両1台に紐付く情報は、業務フローを通じて継続的に追加・更新されていく。この<strong>車台番号キーによる情報の継承</strong>が、中古車輸出業務のデータ管理の基本構造となる。</p>
+<hr />
+<h2 id="中古車輸出のnaccs申告で入力される項目">3-3
+中古車輸出のNACCS申告で入力される項目</h2>
+<h3 id="輸出申告edaの主要入力項目">3-3-1
+輸出申告(EDA)の主要入力項目</h3>
+<p>中古車輸出の輸出申告(EDA)で入力される主要項目は以下の通りである。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>区分</th>
+<th>項目</th>
+<th>補足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>申告基本情報</td>
+<td>申告者コード、税関官署コード、申告日、通関形態コード</td>
+<td></td>
+</tr>
+<tr>
+<td>輸出者情報</td>
+<td>輸出者コード、輸出者名、住所</td>
+<td></td>
+</tr>
+<tr>
+<td>荷受人情報</td>
+<td>荷受人名、住所、仕向地</td>
+<td></td>
+</tr>
+<tr>
+<td>船積情報</td>
+<td>本船名、航海番号、船積港、仕向港、積出日</td>
+<td></td>
+</tr>
+<tr>
+<td>貨物情報</td>
+<td>品目コード(HSコード・統計品目番号)、数量、重量、価格、梱包個数</td>
+<td></td>
+</tr>
+<tr>
+<td>車両個別情報</td>
+<td>車台番号、型式、年式、走行距離、色</td>
+<td>中古車輸出特有</td>
+</tr>
+<tr>
+<td>抹消登録情報</td>
+<td>抹消番号、抹消日、抹消種別</td>
+<td>MOTAS参照</td>
+</tr>
+<tr>
+<td>インボイス情報</td>
+<td>インボイス番号、発行日</td>
+<td>IVA電文から参照</td>
+</tr>
+<tr>
+<td>決済情報</td>
+<td>決済通貨、決済金額、インコタームズ、決済方法</td>
+<td></td>
+</tr>
+<tr>
+<td>保険情報</td>
+<td>保険会社、証券番号、保険金額</td>
+<td>該当時</td>
+</tr>
+<tr>
+<td>特記事項</td>
+<td>特殊な規制・条件の記載</td>
+<td>仕向地規制等</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="中古車輸出特有の品目コード">3-3-2
+中古車輸出特有の品目コード</h3>
+<p>中古車のHSコード・統計品目番号は、車両区分に応じて異なる。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>区分</th>
+<th>HSコード(一例)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>乗用車(排気量1,500cc以下・ガソリン)</td>
+<td>8703.22</td>
+</tr>
+<tr>
+<td>乗用車(排気量1,500〜3,000cc・ガソリン)</td>
+<td>8703.23</td>
+</tr>
+<tr>
+<td>乗用車(排気量3,000cc超・ガソリン)</td>
+<td>8703.24</td>
+</tr>
+<tr>
+<td>乗用車(排気量2,500cc以下・ディーゼル)</td>
+<td>8703.31</td>
+</tr>
+<tr>
+<td>乗用車(排気量2,500cc超・ディーゼル)</td>
+<td>8703.32</td>
+</tr>
+<tr>
+<td>ハイブリッド車・プラグインハイブリッド車</td>
+<td>8703.40、8703.50、8703.60、8703.70</td>
+</tr>
+<tr>
+<td>電気自動車</td>
+<td>8703.80</td>
+</tr>
+<tr>
+<td>貨物自動車(総重量5トン以下)</td>
+<td>8704.21、8704.31</td>
+</tr>
+<tr>
+<td>貨物自動車(総重量5〜20トン)</td>
+<td>8704.22、8704.32</td>
+</tr>
+</tbody>
+</table></div>
+<p>品目コードの判定には、<strong>車両の燃料種別・排気量・用途・重量</strong>の確認が必要である。誤った品目コードで申告すると、統計分類が不正確になり、将来的な統計集計にも影響する。</p>
+<h3 id="車両個別情報の重要性">3-3-3 車両個別情報の重要性</h3>
+<p>中古車輸出では、<strong>同一品目コード内でも車両1台ごとに個別情報が記載される</strong>。インボイスの明細には、車台番号・型式・年式・走行距離・色・排気量等が記載され、輸出申告時にも参照される。</p>
+<p>これが一般貨物(例：鋼材、食品、機械部品等)との決定的な違いである。一般貨物は「品目×数量×単価」で申告が完結するが、中古車輸出は「1台ごとの個別明細」が申告の基本単位となる。</p>
+<p>このため、中古車輸出システムでは、<strong>車両マスタ(車台番号をキーとする1台ごとの情報管理)</strong>が業務データの中核になる。</p>
+<hr />
+<h2 id="motas連携と中古車輸出特有の論点">3-4
+MOTAS連携と中古車輸出特有の論点</h2>
+<h3 id="motasとは">3-4-1 MOTASとは</h3>
+<p>MOTAS(Motor Vehicle Transport Administration
+System)は、国土交通省の自動車登録検査業務電子情報処理システムである。自動車の登録・変更登録・抹消登録・車検情報等を一元管理する。日本国内の自動車保有・移動に関わる基幹システムである。</p>
+<h3 id="輸出抹消登録とmotas">3-4-2 輸出抹消登録とMOTAS</h3>
+<p>日本の自動車を輸出する場合、運輸支局で<strong>輸出抹消登録</strong>を行う必要がある。輸出抹消登録には以下の2種類がある。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>種別</th>
+<th>概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>輸出予定届出</td>
+<td>一時抹消登録済みの車両について、輸出前に行う届出。抹消はすでに完了している</td>
+</tr>
+<tr>
+<td>輸出抹消仮登録</td>
+<td>登録中の車両について、抹消と輸出予定届出を同時に行う手続き</td>
+</tr>
+</tbody>
+</table></div>
+<p>輸出抹消登録が完了すると、MOTAS上に抹消情報が記録される。この抹消情報は<strong>NACCS上で参照可能</strong>となる。</p>
+<h3 id="naccs-motas連携の実務的意義">3-4-3
+NACCS-MOTAS連携の実務的意義</h3>
+<p>輸出申告時にNACCSからMOTASの抹消情報を参照できることで、以下のメリットがある。</p>
+<ul>
+<li><strong>紙の抹消登録証明書の提出不要化</strong>：従来は輸出許可時に税関へ紙提出が必要だったが、電子参照で代替可能</li>
+<li><strong>登録情報との整合性の自動確認</strong>：車台番号・型式等がMOTAS情報と一致していることを税関側で自動確認可能</li>
+<li><strong>書類保管負担の軽減</strong>：紙書類の保管義務が軽減される</li>
+</ul>
+<h3 id="中古車輸出特有の論点">3-4-4 中古車輸出特有の論点</h3>
+<h4 id="抹消情報と輸出申告のタイミング">(1)
+抹消情報と輸出申告のタイミング</h4>
+<p>MOTAS上で抹消処理が完了していないと、輸出申告でMOTAS情報を参照できない。<strong>抹消登録のタイミングと輸出申告のタイミングを業務上整合させる</strong>必要がある。</p>
+<h4 id="車台番号の確実な管理">(2) 車台番号の確実な管理</h4>
+<p>車台番号はMOTAS・NACCS・輸出書類すべての照合キーである。<strong>1桁の誤記が申告却下を招く</strong>ため、車両マスタにおける車台番号の厳格管理が業務上不可欠である。実車からの車台番号読取・入力・確認プロセスが業務品質を左右する。</p>
+<h4 id="リサイクル料金還付との連動">(3) リサイクル料金還付との連動</h4>
+<p>輸出抹消登録が完了すると、自動車リサイクル料金の還付申請が可能になる。還付はNACCS外の別プロセス(自動車リサイクル促進センター)だが、<strong>抹消情報・車台番号・車両情報を業務データとして連動させる</strong>必要がある。システム的には、輸出業務と還付申請業務をまたいだデータ連携が論点となる。</p>
+<h4 id="複数拠点複数支局での抹消処理">(4)
+複数拠点・複数支局での抹消処理</h4>
+<p>中古車輸出事業者は、全国の運輸支局で抹消登録を行うケースが多い。抹消した支局・タイミングがバラバラな車両を、ターミナルで集約して輸出する構造のため、<strong>抹消情報の集約管理</strong>がシステム上の論点となる。</p>
+<hr />
+<h2 id="中古車輸出業界の関係者構造">3-5 中古車輸出業界の関係者構造</h2>
+<h3 id="関係者マップ">3-5-1 関係者マップ</h3>
+<p>中古車輸出業界の主要関係者を図示すると以下のようになる。</p>
+<pre><code>【調達側】
+  ├─ オークション会場(USS・TAA・JU等)
+  ├─ 中古車買取店
+  ├─ 業販ネットワーク
+  └─ 海外バイヤー直接指名取引
+         │
+         ▼
+【輸出事業者・商社】
+  │
+  ├─ 陸送業者 ──→ 中古車ターミナル運営者
+  │                   │
+  │                   ├─ 保管・点検・検査
+  │                   ├─ 通関書類準備
+  │                   └─ 抹消登録代行(行政書士連携)
+  │
+  ├─ 通関業者 ──→ 税関(NACCS経由)
+  │
+  ├─ 船舶代理店 ──→ 船会社
+  │                   │
+  │                   ├─ 自動車専用船(PCC)
+  │                   ├─ コンテナ船
+  │                   └─ 在来船
+  │
+  ├─ 検査機関(JEVIC・JAAI等、仕向地要求時)
+  │
+  └─ 自動車リサイクル促進センター(還付申請)
+
+【仕向地側】
+  ├─ 海外バイヤー
+  ├─ 仕向国税関
+  ├─ 仕向国検査機関
+  └─ 最終ユーザー</code></pre>
+<h3 id="中古車ターミナル運営者の役割">3-5-2
+中古車ターミナル運営者の役割</h3>
+<p>港湾近辺の中古車ターミナルは、中古車輸出業務の物理的・業務的なハブである。ターミナル運営者は以下の役割を担う。</p>
+<ul>
+<li>車両の保管(数万台規模)</li>
+<li>車両点検・状態確認</li>
+<li>輸出前検査の実施または検査機関の受入</li>
+<li>抹消登録代行(行政書士との連携)</li>
+<li>通関書類の準備</li>
+<li>保税地域運営</li>
+<li>船積前の車両整備・洗浄</li>
+<li>積込のための車両整列</li>
+<li>船会社・通関業者との情報連携</li>
+</ul>
+<p>ターミナル運営者は、<strong>多数の輸出事業者からの車両を集約して扱う</strong>構造のため、システム上も「複数の輸出事業者の車両を、車両1台ごとに個別管理する」必要がある。</p>
+<h3 id="船舶代理店船会社との情報連携">3-5-3
+船舶代理店・船会社との情報連携</h3>
+<p>中古車輸送には、以下の船舶形態が使われる。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>船舶形態</th>
+<th>特徴</th>
+<th>主な航路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自動車専用船(PCC、Pure Car Carrier)</td>
+<td>車両を自走で積込・積降(ROLL-ON/ROLL-OFF)</td>
+<td>アフリカ・中東・中南米</td>
+</tr>
+<tr>
+<td>コンテナ船</td>
+<td>車両をコンテナに積載</td>
+<td>全仕向地</td>
+</tr>
+<tr>
+<td>在来船</td>
+<td>汎用貨物船で車両を積載</td>
+<td>一部航路</td>
+</tr>
+</tbody>
+</table></div>
+<p>船舶形態ごとにNACCS登録項目・業務フローが異なる。たとえばPCCは車両1台ごとの船積確認が必要だが、コンテナ船はコンテナ単位での管理になる。システム設計上、<strong>複数船舶形態への対応</strong>が論点になる。</p>
+<h3 id="情報流通の複雑性">3-5-4 情報流通の複雑性</h3>
+<p>中古車輸出業務は、以下の観点で情報流通が複雑である。</p>
+<ul>
+<li><strong>関係者が多数</strong>：調達側・輸出事業者・ターミナル・通関・船舶・検査・リサイクル還付と関係者が多岐にわたる</li>
+<li><strong>情報単位が細かい</strong>：車両1台ごとに情報が紐付く</li>
+<li><strong>タイミングが分散</strong>：抹消登録・書類準備・保税搬入・輸出申告・船積のタイミングが車両ごとに異なる</li>
+<li><strong>NACCS外の情報流通も多い</strong>：オークション情報・ターミナル内情報・バイヤー情報等はNACCS外で流通する</li>
+</ul>
+<p>このため、中古車輸出業務のシステム設計では、<strong>NACCSを介する情報とNACCS外の情報を統合的に管理する</strong>ことが重要となる。NACCS連携機能だけを作っても、業務全体のカバー率は限定的である。</p>
+<hr />
+
+<nav class="pager"><a class="prev" href="02_trade_naccs.html">前へ<br>第2章 貿易実務とNACCSの関係</a>
+<a class="home" href="index.html">目次へ戻る</a>
+<a class="next" href="04_system_design.html">次へ<br>第4章 貿易関連システムの設計論点</a></nav>
+</main>
+<footer class="footer">TWB Internal Knowledge / NACCS</footer>
+</div>
+</body>
+</html>

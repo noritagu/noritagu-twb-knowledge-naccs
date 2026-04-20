@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1章 NACCSの基礎</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --bg-code: #F4F3EF;
+  --text-primary: #1A1A18;
+  --text-secondary: #5C5B56;
+  --text-tertiary: #8A8983;
+  --border: #E3E2DC;
+  --border-light: #EEEDEA;
+  --accent-blue: #185FA5;
+  --accent-blue-bg: #E6F1FB;
+  --accent-teal: #0F6E56;
+  --accent-teal-bg: #E1F5EE;
+  --accent-coral: #993C1D;
+  --accent-coral-bg: #FAECE7;
+  --accent-amber: #854F0B;
+  --accent-amber-bg: #FAEEDA;
+  --accent-gray: #5F5E5A;
+  --accent-gray-bg: #F1EFE8;
+  --font-sans: 'Noto Sans JP', sans-serif;
+  --font-serif: 'Noto Serif JP', serif;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.85;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+.page-wrapper { max-width: 820px; margin: 0 auto; padding: 60px 24px 100px; }
+.hero { text-align: center; padding: 64px 0 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+.hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-teal); margin-bottom: 16px; }
+.hero h1 { font-family: var(--font-serif); font-size: clamp(28px, 5vw, 40px); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+.hero-sub { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+.hero-meta { margin-top: 20px; font-size: 12px; color: var(--text-tertiary); padding: 12px 20px; background: var(--bg-code); border-radius: var(--radius-sm); display: inline-block; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: -24px 0 40px; }
+.site-nav a { font-size: 13px; color: var(--accent-blue); background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 6px 12px; text-decoration: none; box-shadow: var(--shadow-sm); }
+.site-nav a:hover { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
+.card-grid { display: grid; gap: 16px; margin: 32px 0; }
+.chapter-card { display: block; background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-teal); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; }
+.chapter-card:hover { box-shadow: var(--shadow-md); border-left-color: var(--accent-blue); }
+.chapter-card .label { font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.45; margin-bottom: 8px; }
+.chapter-card .summary { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+.chapter-card .file { color: var(--text-tertiary); font-size: 12px; margin-top: 10px; }
+.document > h1:first-child { font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); line-height: 1.4; }
+h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; margin: 56px 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); line-height: 1.4; }
+h3 { font-size: 17px; font-weight: 700; margin: 28px 0 10px; color: var(--text-primary); }
+h4 { font-size: 15px; font-weight: 700; margin: 22px 0 8px; color: var(--text-secondary); }
+p { margin-bottom: 14px; color: var(--text-primary); }
+ul, ol { padding-left: 1.4em; margin-bottom: 14px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--accent-teal); }
+a { color: var(--accent-blue); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { border-color: var(--accent-blue); }
+strong { font-weight: 700; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+.table-wrap { overflow-x: auto; margin: 20px 0 28px; border-radius: var(--radius); border: 1px solid var(--border-light); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead { background: var(--bg-code); }
+th { text-align: left; padding: 12px 16px; font-weight: 700; font-size: 12px; letter-spacing: .04em; color: var(--text-secondary); border-bottom: 2px solid var(--border); white-space: nowrap; }
+td { padding: 12px 16px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.7; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--bg-code); }
+pre { background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-gray); border-radius: var(--radius); color: var(--text-secondary); padding: 18px 20px; margin: 20px 0 28px; overflow-x: auto; font-size: 13px; line-height: 1.65; box-shadow: var(--shadow-sm); }
+code { font-family: Consolas, 'SFMono-Regular', monospace; font-size: .92em; }
+:not(pre) > code { background: var(--bg-code); border: 1px solid var(--border-light); border-radius: 5px; padding: .08em .35em; }
+blockquote { margin: 20px 0; padding: 16px 20px; border-left: 4px solid var(--accent-teal); background: var(--accent-teal-bg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-secondary); }
+.pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); }
+.pager a { flex: 1; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 12px 14px; box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.6; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; color: var(--accent-teal); }
+.footer { margin-top: 56px; padding: 16px 20px; background: var(--bg-code); border-radius: var(--radius-sm); font-size: 12.5px; color: var(--text-tertiary); line-height: 1.7; text-align: center; }
+@media (max-width: 600px) {
+  .page-wrapper { padding: 32px 16px 60px; }
+  .hero { padding: 40px 0 36px; }
+  h2 { font-size: 20px; }
+  .pager { flex-direction: column; }
+  .pager a.next { text-align: left; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff; font-size: 12px; }
+  .page-wrapper { max-width: none; padding: 0; }
+  .site-nav, .pager { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; page-break-inside: avoid; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  a { color: inherit; text-decoration: none; border-bottom: none; }
+}
+.site-nav a.current { background: var(--accent-teal-bg); color: var(--accent-teal); border-color: var(--accent-teal-bg); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+<header class="hero">
+  <div class="hero-label">TWB Internal Knowledge — Trade Operations and NACCS</div>
+  <h1>第1章 NACCSの基礎</h1>
+  <p class="hero-sub">NACCSの制度的位置づけ、処理領域、業務コード、接続方式を整理。</p>
+  <div class="hero-meta">作成：株式会社TWB　/　作成日：2026年4月</div>
+</header>
+<nav class="site-nav">
+<a href="index.html">トップ</a>
+<a href="00_cover.html">表紙と目次</a>
+<a class="current" href="01_naccs.html">第1章 NACCSの基礎</a>
+<a href="02_trade_naccs.html">第2章 貿易実務とNACCSの関係</a>
+<a href="03_usedcar_naccs.html">第3章 中古車輸出業界とNACCS</a>
+<a href="04_system_design.html">第4章 貿易関連システムの設計論点</a>
+</nav>
+<main class="document">
+<h1 id="第1章-naccsの基礎">第1章 NACCSの基礎</h1>
+<p>本章は、貿易実務におけるNACCSの位置づけと基本構造を整理する。以降の章で使う用語の定義を中心とする。</p>
+<hr />
+<h2 id="naccsとは何か">1-1 NACCSとは何か</h2>
+<h3 id="制度的な位置づけ">1-1-1 制度的な位置づけ</h3>
+<p>NACCS(Nippon Automated Cargo and Port Consolidated
+System、輸出入・港湾関連情報処理システム)は、輸出入・港湾関連の事務を電子的に処理するための日本の基幹インフラである。運営主体は、輸出入・港湾関連情報処理センター株式会社(NACCSセンター)である。</p>
+<h3 id="沿革">1-1-2 沿革</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>年</th>
+<th>出来事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1978年</td>
+<td>航空貨物システム(Air-NACCS)稼働開始</td>
+</tr>
+<tr>
+<td>1991年</td>
+<td>海上貨物システム(Sea-NACCS)追加</td>
+</tr>
+<tr>
+<td>2008年</td>
+<td>航空・海上両システムの統合</td>
+</tr>
+<tr>
+<td>2017年</td>
+<td>第6次NACCS稼働</td>
+</tr>
+<tr>
+<td>2025年10月</td>
+<td>第7次NACCS稼働(現行)</td>
+</tr>
+</tbody>
+</table></div>
+<p>第7次NACCSでは、サイバーポート(国土交通省の港湾物流情報プラットフォーム)やTradeWaltz(民間の貿易情報連携基盤)との連携強化、セキュリティ強化、UI刷新などが実施されている。</p>
+<h3 id="なぜnaccsが存在するか">1-1-3 なぜNACCSが存在するか</h3>
+<p>貿易実務は、税関・港湾運営・船会社・フォワーダー・通関業者・倉庫業者・保税蔵置場・荷主など多数の関係者が関わる業務である。書類ベースで運用すると、同じ貨物情報を各関係者が重複入力する必要があり、誤記・遅延・不一致が発生する。</p>
+<p>NACCSは、<strong>貿易関連の情報を一度登録すれば関係者間で共有できる電子基盤</strong>として、この非効率を解消する目的で構築された。単なる税関申告システムではなく、<strong>貿易実務全体の情報流通ハブ</strong>として設計されている点が本質である。</p>
+<hr />
+<h2 id="naccsが処理する4領域">1-2 NACCSが処理する4領域</h2>
+<p>NACCSが扱う範囲は、税関手続きにとどまらない。以下の4領域が統合されている。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>領域</th>
+<th>処理対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>税関手続き</td>
+<td>輸出入申告、関税納付、蔵入承認、保税運送、保税地域搬入・搬出等</td>
+</tr>
+<tr>
+<td>港湾手続き</td>
+<td>入出港届、係留施設使用届、コンテナ情報登録、船舶動静管理等</td>
+</tr>
+<tr>
+<td>他省庁関連手続き</td>
+<td>動植物検疫(農水省)、食品衛生(厚労省)、薬事(厚労省)、外為法関連(経産省)、自動車抹消確認(国交省MOTAS連携)等</td>
+</tr>
+<tr>
+<td>民間事業者間の業務</td>
+<td>船会社・フォワーダー・通関業者・倉庫業者・保税蔵置場間の情報共有・業務連絡</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="税関手続き領域">1-2-1 税関手続き領域</h3>
+<p>輸出入の中核となる領域である。輸出申告(EDA)、輸入申告(IDA)、関税等の納付、保税運送承認申告、蔵入承認申告などが含まれる。税関の許可・承認情報はNACCS上で管理され、関係者が参照できる。</p>
+<h3 id="港湾手続き領域">1-2-2 港湾手続き領域</h3>
+<p>入出港届、船舶動静、コンテナ管理、積荷目録などが処理される。船舶代理店業務の中核領域である。</p>
+<h3 id="他省庁関連手続き領域">1-2-3 他省庁関連手続き領域</h3>
+<p>貿易に伴う各種規制の処理領域である。NACCSは他省庁の専用システム(動植物検疫はPQ-NETWORK、食品衛生はFAINS、自動車登録はMOTASなど)と連携し、NACCS画面から他省庁手続きを一体的に処理できる構造となっている。</p>
+<h3 id="民間事業者間の業務領域">1-2-4 民間事業者間の業務領域</h3>
+<p>本領域は、官公庁手続きではなく、<strong>民間事業者間の業務連絡・情報共有</strong>を担う。船会社のブッキング情報、貨物受渡し情報、保税蔵置場の搬入搬出情報などがNACCS上で共有される。貿易実務を電子的に回すうえで、この領域の存在が実務効率を大きく左右する。</p>
+<hr />
+<h2 id="naccsの主要業務コード輸出関連">1-3
+NACCSの主要業務コード(輸出関連)</h2>
+<h3 id="業務コードとは">1-3-1 業務コードとは</h3>
+<p>NACCSにおける「業務コード」とは、個別の業務処理を識別するための4文字の識別子である。たとえば「輸出申告を行う」という業務は「EDA」という業務コードで処理される。NACCSを介した業務は、業務コードごとに画面・電文・レスポンスが定義されている。</p>
+<p>システム連携の観点で重要なのは、<strong>NACCSとのデータ連携は業務コード単位で電文仕様が定義されている</strong>という点である。自社システムからNACCSへデータを送る場合、業務コードと電文フォーマットに沿ったデータを構築する必要がある。</p>
+<h3 id="輸出関連の主要業務コード">1-3-2 輸出関連の主要業務コード</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>業務コード</th>
+<th>業務名</th>
+<th>概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ECR</td>
+<td>輸出貨物情報登録</td>
+<td>輸出貨物の基本情報をNACCSに登録する業務。船積予定貨物の事前登録</td>
+</tr>
+<tr>
+<td>EDA</td>
+<td>輸出申告</td>
+<td>税関に対して輸出申告を行う業務。輸出許可の前提</td>
+</tr>
+<tr>
+<td>EDD</td>
+<td>輸出申告変更</td>
+<td>輸出申告の内容変更</td>
+</tr>
+<tr>
+<td>EDE</td>
+<td>輸出申告撤回</td>
+<td>輸出申告の取下げ</td>
+</tr>
+<tr>
+<td>CKO</td>
+<td>コンテナ情報登録</td>
+<td>コンテナ単位での積載情報登録</td>
+</tr>
+<tr>
+<td>VBX</td>
+<td>船積確認登録</td>
+<td>船積完了貨物の確認情報登録</td>
+</tr>
+<tr>
+<td>IVA</td>
+<td>インボイス情報登録</td>
+<td>インボイス(送り状)情報の登録</td>
+</tr>
+<tr>
+<td>PKL</td>
+<td>パッキングリスト情報登録</td>
+<td>パッキングリスト情報の登録</td>
+</tr>
+<tr>
+<td>BOA</td>
+<td>船荷証券情報登録</td>
+<td>B/L情報の登録</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="港湾手続き側の主要業務コード">1-3-3
+港湾手続き側の主要業務コード</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>業務コード</th>
+<th>業務名</th>
+<th>概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPX</td>
+<td>入港届・出港届</td>
+<td>船舶の入出港手続き</td>
+</tr>
+<tr>
+<td>APL</td>
+<td>積荷目録(マニフェスト)登録</td>
+<td>船積貨物の一覧情報登録</td>
+</tr>
+<tr>
+<td>BTH</td>
+<td>係留施設使用届</td>
+<td>港湾施設の使用届出</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="業務コード間の関係">1-3-4 業務コード間の関係</h3>
+<p>輸出業務では、一般に以下の流れで業務コードが連鎖する。</p>
+<pre><code>ECR(貨物情報登録)
+  ↓
+IVA(インボイス)／PKL(パッキングリスト)情報登録
+  ↓
+EDA(輸出申告)
+  ↓
+税関審査・許可
+  ↓
+CKO(コンテナ情報登録)／VBX(船積確認)
+  ↓
+APL(積荷目録登録)
+  ↓
+VPX(出港届)</code></pre>
+<p>各業務コードは前段の情報を参照する構造になっており、<strong>業務コード間でのデータ連携が電子的に行われる</strong>。これがNACCSを「ハブ」と呼ぶ根拠である。</p>
+<hr />
+<h2 id="naccsの接続方式webnaccsnetnaccsedi">1-4
+NACCSの接続方式(WebNACCS／netNACCS／EDI)</h2>
+<h3 id="つの接続方式">1-4-1 3つの接続方式</h3>
+<p>NACCSへの接続方式には、大きく3種類がある。システム設計上、接続方式の選択は初期投資・運用負荷・業務統合度に直結する重要な分岐点である。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>接続方式</th>
+<th>概要</th>
+<th>典型的な利用者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WebNACCS</td>
+<td>Webブラウザ経由でNACCSの画面にアクセスする方式</td>
+<td>利用頻度が低い企業、一時的な利用</td>
+</tr>
+<tr>
+<td>netNACCS</td>
+<td>専用ソフトウェアをPCにインストールして通信する方式(クライアント-サーバー型)</td>
+<td>中小規模の事業者で標準的</td>
+</tr>
+<tr>
+<td>EDI(パッケージ／ビルトインアプリ方式)</td>
+<td>自社システムから直接NACCSと電文通信する方式</td>
+<td>大規模事業者、独自システム統合志向の事業者</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="webnaccs">1-4-2 WebNACCS</h3>
+<ul>
+<li>Webブラウザでアクセス可能</li>
+<li>専用ソフト不要、PC・ネット環境があれば利用可能</li>
+<li>業務量が少ない事業者、臨時利用者向け</li>
+<li>画面操作が中心となり、大量処理には不向き</li>
+</ul>
+<h3 id="netnaccs">1-4-3 netNACCS</h3>
+<ul>
+<li>NACCSセンターが提供する専用ソフトを利用</li>
+<li>WebNACCSより処理性能が高く、一括処理機能も提供される</li>
+<li>中小規模の通関業者・フォワーダーで広く利用されている</li>
+<li>自社システムからの直接連携は想定されていないが、CSV連携等で間接連携するケースはある</li>
+</ul>
+<h3 id="ediパッケージビルトインアプリ方式">1-4-4
+EDI(パッケージ／ビルトインアプリ方式)</h3>
+<ul>
+<li>自社システムから直接NACCSへ電文通信する方式</li>
+<li>API的な利用であり、業務コードごとの電文仕様に沿って実装する</li>
+<li>初期開発コストは高いが、<strong>業務システムとNACCSが一体となった運用が実現できる</strong></li>
+<li>大規模事業者、独自基幹システムで業務統合を目指す事業者に適する</li>
+</ul>
+<h3 id="接続方式の選択が設計に与える影響">1-4-5
+接続方式の選択が設計に与える影響</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>観点</th>
+<th>WebNACCS／netNACCS前提</th>
+<th>EDI前提</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>業務担当者の操作</td>
+<td>NACCS画面と自社システムを行き来</td>
+<td>自社システム画面のみで完結可能</td>
+</tr>
+<tr>
+<td>データ二重管理</td>
+<td>発生しやすい</td>
+<td>一元管理しやすい</td>
+</tr>
+<tr>
+<td>初期開発コスト</td>
+<td>低い</td>
+<td>高い</td>
+</tr>
+<tr>
+<td>運用時の業務統合度</td>
+<td>低〜中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>電文仕様への依存</td>
+<td>間接的</td>
+<td>直接的(仕様変更への追随が必要)</td>
+</tr>
+</tbody>
+</table></div>
+<p>単一インターフェース化・業務統合を志向する場合、最終的にはEDI方式が有力となる。ただし、段階導入の初期フェーズではnetNACCSとの併用から始め、後続フェーズでEDI化するアプローチも合理的である。この論点は第4章4-4で詳述する。</p>
+<hr />
+
+<nav class="pager"><a class="prev" href="00_cover.html">前へ<br>表紙と目次</a>
+<a class="home" href="index.html">目次へ戻る</a>
+<a class="next" href="02_trade_naccs.html">次へ<br>第2章 貿易実務とNACCSの関係</a></nav>
+</main>
+<footer class="footer">TWB Internal Knowledge / NACCS</footer>
+</div>
+</body>
+</html>

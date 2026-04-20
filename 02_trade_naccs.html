@@ -1,0 +1,510 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2章 貿易実務とNACCSの関係</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --bg-code: #F4F3EF;
+  --text-primary: #1A1A18;
+  --text-secondary: #5C5B56;
+  --text-tertiary: #8A8983;
+  --border: #E3E2DC;
+  --border-light: #EEEDEA;
+  --accent-blue: #185FA5;
+  --accent-blue-bg: #E6F1FB;
+  --accent-teal: #0F6E56;
+  --accent-teal-bg: #E1F5EE;
+  --accent-coral: #993C1D;
+  --accent-coral-bg: #FAECE7;
+  --accent-amber: #854F0B;
+  --accent-amber-bg: #FAEEDA;
+  --accent-gray: #5F5E5A;
+  --accent-gray-bg: #F1EFE8;
+  --font-sans: 'Noto Sans JP', sans-serif;
+  --font-serif: 'Noto Serif JP', serif;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.85;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+.page-wrapper { max-width: 820px; margin: 0 auto; padding: 60px 24px 100px; }
+.hero { text-align: center; padding: 64px 0 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+.hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-teal); margin-bottom: 16px; }
+.hero h1 { font-family: var(--font-serif); font-size: clamp(28px, 5vw, 40px); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+.hero-sub { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+.hero-meta { margin-top: 20px; font-size: 12px; color: var(--text-tertiary); padding: 12px 20px; background: var(--bg-code); border-radius: var(--radius-sm); display: inline-block; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: -24px 0 40px; }
+.site-nav a { font-size: 13px; color: var(--accent-blue); background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 6px 12px; text-decoration: none; box-shadow: var(--shadow-sm); }
+.site-nav a:hover { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
+.card-grid { display: grid; gap: 16px; margin: 32px 0; }
+.chapter-card { display: block; background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-teal); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; }
+.chapter-card:hover { box-shadow: var(--shadow-md); border-left-color: var(--accent-blue); }
+.chapter-card .label { font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.45; margin-bottom: 8px; }
+.chapter-card .summary { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+.chapter-card .file { color: var(--text-tertiary); font-size: 12px; margin-top: 10px; }
+.document > h1:first-child { font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); line-height: 1.4; }
+h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; margin: 56px 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); line-height: 1.4; }
+h3 { font-size: 17px; font-weight: 700; margin: 28px 0 10px; color: var(--text-primary); }
+h4 { font-size: 15px; font-weight: 700; margin: 22px 0 8px; color: var(--text-secondary); }
+p { margin-bottom: 14px; color: var(--text-primary); }
+ul, ol { padding-left: 1.4em; margin-bottom: 14px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--accent-teal); }
+a { color: var(--accent-blue); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { border-color: var(--accent-blue); }
+strong { font-weight: 700; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+.table-wrap { overflow-x: auto; margin: 20px 0 28px; border-radius: var(--radius); border: 1px solid var(--border-light); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead { background: var(--bg-code); }
+th { text-align: left; padding: 12px 16px; font-weight: 700; font-size: 12px; letter-spacing: .04em; color: var(--text-secondary); border-bottom: 2px solid var(--border); white-space: nowrap; }
+td { padding: 12px 16px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.7; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--bg-code); }
+pre { background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-gray); border-radius: var(--radius); color: var(--text-secondary); padding: 18px 20px; margin: 20px 0 28px; overflow-x: auto; font-size: 13px; line-height: 1.65; box-shadow: var(--shadow-sm); }
+code { font-family: Consolas, 'SFMono-Regular', monospace; font-size: .92em; }
+:not(pre) > code { background: var(--bg-code); border: 1px solid var(--border-light); border-radius: 5px; padding: .08em .35em; }
+blockquote { margin: 20px 0; padding: 16px 20px; border-left: 4px solid var(--accent-teal); background: var(--accent-teal-bg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-secondary); }
+.pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); }
+.pager a { flex: 1; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 12px 14px; box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.6; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; color: var(--accent-teal); }
+.footer { margin-top: 56px; padding: 16px 20px; background: var(--bg-code); border-radius: var(--radius-sm); font-size: 12.5px; color: var(--text-tertiary); line-height: 1.7; text-align: center; }
+@media (max-width: 600px) {
+  .page-wrapper { padding: 32px 16px 60px; }
+  .hero { padding: 40px 0 36px; }
+  h2 { font-size: 20px; }
+  .pager { flex-direction: column; }
+  .pager a.next { text-align: left; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff; font-size: 12px; }
+  .page-wrapper { max-width: none; padding: 0; }
+  .site-nav, .pager { display: none; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; page-break-inside: avoid; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  a { color: inherit; text-decoration: none; border-bottom: none; }
+}
+.site-nav a.current { background: var(--accent-teal-bg); color: var(--accent-teal); border-color: var(--accent-teal-bg); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+<header class="hero">
+  <div class="hero-label">TWB Internal Knowledge — Trade Operations and NACCS</div>
+  <h1>第2章 貿易実務とNACCSの関係</h1>
+  <p class="hero-sub">輸出業務フロー、貿易書類、NACCSデータ、関係者間の情報流通を整理。</p>
+  <div class="hero-meta">作成：株式会社TWB　/　作成日：2026年4月</div>
+</header>
+<nav class="site-nav">
+<a href="index.html">トップ</a>
+<a href="00_cover.html">表紙と目次</a>
+<a href="01_naccs.html">第1章 NACCSの基礎</a>
+<a class="current" href="02_trade_naccs.html">第2章 貿易実務とNACCSの関係</a>
+<a href="03_usedcar_naccs.html">第3章 中古車輸出業界とNACCS</a>
+<a href="04_system_design.html">第4章 貿易関連システムの設計論点</a>
+</nav>
+<main class="document">
+<h1 id="第2章-貿易実務とnaccsの関係">第2章 貿易実務とNACCSの関係</h1>
+<p>本章は、貿易実務(主に輸出)の全体像と、その中でNACCSがどのように機能するかを整理する。第1章でNACCS単体を見たのに対し、本章は業務側からの視点である。</p>
+<hr />
+<h2 id="貿易実務の全体像輸出業務フロー">2-1
+貿易実務の全体像(輸出業務フロー)</h2>
+<h3 id="輸出業務の7フェーズ">2-1-1 輸出業務の7フェーズ</h3>
+<p>輸出業務は、一般的に以下のフェーズで構成される。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>フェーズ</th>
+<th>主な業務</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①契約</td>
+<td>輸出契約の締結、契約書(Sales Contract)作成</td>
+</tr>
+<tr>
+<td>②貨物準備</td>
+<td>商品の製造・調達、梱包、出荷前検査</td>
+</tr>
+<tr>
+<td>③輸送手配</td>
+<td>船会社へのブッキング、輸送経路決定、保険付保</td>
+</tr>
+<tr>
+<td>④書類作成</td>
+<td>インボイス・パッキングリスト・B/L・原産地証明等の作成</td>
+</tr>
+<tr>
+<td>⑤通関</td>
+<td>保税地域への搬入、輸出申告、税関検査、輸出許可取得</td>
+</tr>
+<tr>
+<td>⑥船積</td>
+<td>本船への積込、船積確認、積荷目録作成</td>
+</tr>
+<tr>
+<td>⑦決済</td>
+<td>船積書類送付、代金回収、決済完了</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="naccsが関わるフェーズ">2-1-2 NACCSが関わるフェーズ</h3>
+<p>上記の業務フローのうち、NACCSが直接関わるのはフェーズ③〜⑥である。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>フェーズ</th>
+<th>NACCSの関与</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>③輸送手配</td>
+<td>船会社ブッキング情報、船舶動静、コンテナ情報の共有</td>
+</tr>
+<tr>
+<td>④書類作成</td>
+<td>インボイス(IVA)・パッキングリスト(PKL)・B/L(BOA)情報の登録</td>
+</tr>
+<tr>
+<td>⑤通関</td>
+<td>輸出貨物情報登録(ECR)、輸出申告(EDA)、保税地域搬入・搬出</td>
+</tr>
+<tr>
+<td>⑥船積</td>
+<td>コンテナ情報登録(CKO)、船積確認(VBX)、積荷目録(APL)、出港届(VPX)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="フェーズ間の情報の継承">2-1-3 フェーズ間の情報の継承</h3>
+<p>輸出業務では、<strong>前フェーズで確定した情報が後フェーズに継承される</strong>構造になっている。たとえば契約段階で決まった商品情報・数量・価格は、インボイス作成・輸出申告・船積確認を通じて一貫して利用される。NACCSは、この情報継承を電子的に支える基盤として機能する。</p>
+<p>書類上でフェーズ間の情報継承を行う場合、転記ミス・書類不一致が発生しやすい。NACCSを介在させることで、<strong>一度登録された情報を後続業務で参照できる</strong>構造が実現される。</p>
+<hr />
+<h2 id="貿易関連書類の種類と相互関係">2-2
+貿易関連書類の種類と相互関係</h2>
+<h3 id="主要な貿易関連書類">2-2-1 主要な貿易関連書類</h3>
+<p>輸出業務で取り扱う主要書類は、以下の通りである。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>書類名</th>
+<th>役割</th>
+<th>作成者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales Contract(売買契約書)</td>
+<td>契約条件の合意文書</td>
+<td>輸出者・輸入者</td>
+</tr>
+<tr>
+<td>Invoice(インボイス、送り状)</td>
+<td>商品明細・価格・契約条件の記載</td>
+<td>輸出者</td>
+</tr>
+<tr>
+<td>Packing List(包装明細書)</td>
+<td>梱包内容・数量・重量・容積の記載</td>
+<td>輸出者</td>
+</tr>
+<tr>
+<td>Shipping Instruction(船積指図書、S/I)</td>
+<td>船会社への船積依頼指示</td>
+<td>輸出者・フォワーダー</td>
+</tr>
+<tr>
+<td>Booking Note(ブッキングノート)</td>
+<td>船会社の運送引受確認</td>
+<td>船会社</td>
+</tr>
+<tr>
+<td>B/L(Bill of Lading、船荷証券)</td>
+<td>貨物受取証・運送契約書・有価証券</td>
+<td>船会社</td>
+</tr>
+<tr>
+<td>輸出申告書</td>
+<td>税関への輸出申告内容記載</td>
+<td>輸出者・通関業者</td>
+</tr>
+<tr>
+<td>輸出許可通知書(E/P)</td>
+<td>税関の輸出許可証</td>
+<td>税関</td>
+</tr>
+<tr>
+<td>Certificate of Origin(原産地証明書、C/O)</td>
+<td>原産国証明</td>
+<td>商工会議所等</td>
+</tr>
+<tr>
+<td>Insurance Policy(保険証券)</td>
+<td>海上保険契約の証明</td>
+<td>保険会社</td>
+</tr>
+<tr>
+<td>L/C(Letter of Credit、信用状)</td>
+<td>決済条件を明示する銀行発行書類</td>
+<td>輸入地銀行</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="書類間の相互関係">2-2-2 書類間の相互関係</h3>
+<p>貿易関連書類は独立して存在するのではなく、<strong>相互に参照・整合する関係</strong>にある。</p>
+<h4 id="内容の一貫性">(1) 内容の一貫性</h4>
+<p>インボイス・パッキングリスト・B/L・輸出申告書は、いずれも<strong>同一貨物について記述するもの</strong>であり、記載内容は整合していなければならない。商品名・数量・重量・梱包個数・仕向地・荷受人などが書類間で一致している必要がある。</p>
+<h4 id="参照関係">(2) 参照関係</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>書類</th>
+<th>参照する書類</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>インボイス</td>
+<td>Sales Contract</td>
+</tr>
+<tr>
+<td>パッキングリスト</td>
+<td>インボイス</td>
+</tr>
+<tr>
+<td>輸出申告書</td>
+<td>インボイス、パッキングリスト</td>
+</tr>
+<tr>
+<td>B/L</td>
+<td>輸出申告書、Shipping Instruction</td>
+</tr>
+<tr>
+<td>原産地証明書</td>
+<td>インボイス、パッキングリスト</td>
+</tr>
+</tbody>
+</table></div>
+<p>つまり、<strong>書類は連鎖的に作成される</strong>。Sales
+Contractが起点となり、インボイス→パッキングリスト→輸出申告書→B/Lという順で情報が継承されていく。</p>
+<h3 id="書類不一致が引き起こす実務問題">2-2-3
+書類不一致が引き起こす実務問題</h3>
+<p>書類間で記載内容が不一致の場合、以下の問題が発生する。</p>
+<ul>
+<li>税関検査での指摘・訂正申告</li>
+<li>L/C決済での買取拒絶(Discrepancy)</li>
+<li>通関遅延・船積遅延</li>
+<li>荷受人側での受取拒否</li>
+</ul>
+<p>このため、貿易実務では「書類の一致(Conformity)」が極めて重視される。各書類を個別に作成する運用ではなく、<strong>一元的なデータから各書類を生成する</strong>アプローチが、実務効率と正確性の両面で優位となる。</p>
+<hr />
+<h2 id="書類とnaccs上のデータの対応関係">2-3
+書類とNACCS上のデータの対応関係</h2>
+<h3 id="書類と業務コードの対応">2-3-1 書類と業務コードの対応</h3>
+<p>2-2で挙げた書類と、NACCS上の業務コードは以下のように対応する。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>書類</th>
+<th>NACCS業務コード</th>
+<th>補足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>インボイス</td>
+<td>IVA(インボイス情報登録)</td>
+<td></td>
+</tr>
+<tr>
+<td>パッキングリスト</td>
+<td>PKL(パッキングリスト情報登録)</td>
+<td></td>
+</tr>
+<tr>
+<td>輸出申告書</td>
+<td>EDA(輸出申告)</td>
+<td></td>
+</tr>
+<tr>
+<td>B/L</td>
+<td>BOA(船荷証券情報登録)</td>
+<td></td>
+</tr>
+<tr>
+<td>積荷目録(マニフェスト)</td>
+<td>APL(積荷目録登録)</td>
+<td></td>
+</tr>
+<tr>
+<td>コンテナ情報</td>
+<td>CKO(コンテナ情報登録)</td>
+<td></td>
+</tr>
+<tr>
+<td>船積確認書</td>
+<td>VBX(船積確認登録)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="書類とnaccsデータのずれ">2-3-2 書類とNACCSデータのずれ</h3>
+<p>書類とNACCSデータは対応関係にあるが、完全一致するわけではない。以下のずれが存在する。</p>
+<h4 id="項目粒度のずれ">(1) 項目粒度のずれ</h4>
+<p>紙の書類には記載されるが、NACCS電文には項目がない情報(あるいは逆のパターン)が存在する。たとえば、インボイスの「Special
+Instructions」欄のような自由記述項目は、NACCS電文では標準化されていない。</p>
+<h4 id="コード化のずれ">(2) コード化のずれ</h4>
+<p>紙の書類では自由記述の項目が、NACCS上ではコード管理されるケースがある。商品HS(Harmonized
+System)コード、仕向地コード、通関形態コード、保税地域コードなどが該当する。<strong>書類の記述をNACCS送信用に変換するためには、コード辞書を介した変換処理が必要</strong>となる。</p>
+<h4 id="複数書類を1つの電文でカバーするケース">(3)
+複数書類を1つの電文でカバーするケース</h4>
+<p>NACCSのEDA(輸出申告)電文は、インボイス・パッキングリスト・商業送り状の内容を含めて送信する構造になっており、<strong>書類1枚＝電文1件という対応にはなっていない</strong>。</p>
+<h4 id="書類が発行された後にnaccs登録されるケース">(4)
+書類が発行された後にNACCS登録されるケース</h4>
+<p>B/Lのように、書類が発行された後にNACCSへ情報登録されるケースもある。この場合、書類とNACCSデータは「書類→NACCS」の順で発生する。</p>
+<h3 id="書類データとnaccsデータの一元管理">2-3-3
+書類データとNACCSデータの一元管理</h3>
+<p>上記のずれを踏まえると、<strong>書類データとNACCSデータを別々に管理すると、突合作業・二重メンテナンスの負担が発生する</strong>。実務的には、両者を一元的に管理し、書類出力とNACCS送信の両方を同じデータから生成するアプローチが合理的である。この論点は第4章4-1で詳述する。</p>
+<hr />
+<h2 id="貿易実務の関係者と情報流通構造">2-4
+貿易実務の関係者と情報流通構造</h2>
+<h3 id="輸出業務の関係者">2-4-1 輸出業務の関係者</h3>
+<p>輸出業務には、以下の関係者が関わる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>関係者</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>輸出者(Shipper)</td>
+<td>貨物の所有者・売主</td>
+</tr>
+<tr>
+<td>輸入者(Consignee)</td>
+<td>貨物の受取人・買主</td>
+</tr>
+<tr>
+<td>フォワーダー(Forwarder)</td>
+<td>輸送全般の手配・書類作成代行</td>
+</tr>
+<tr>
+<td>通関業者</td>
+<td>税関手続きの代行</td>
+</tr>
+<tr>
+<td>船会社(Carrier)</td>
+<td>海上輸送の実施、B/L発行</td>
+</tr>
+<tr>
+<td>船舶代理店</td>
+<td>船会社の代理として港湾業務を実施</td>
+</tr>
+<tr>
+<td>保税蔵置場・倉庫業者</td>
+<td>輸出貨物の保管</td>
+</tr>
+<tr>
+<td>港湾運送事業者</td>
+<td>港湾内の貨物取扱・陸送</td>
+</tr>
+<tr>
+<td>税関</td>
+<td>輸出申告の審査・許可</td>
+</tr>
+<tr>
+<td>他省庁(農水省・厚労省・経産省・国交省等)</td>
+<td>各種規制手続きの所管</td>
+</tr>
+<tr>
+<td>銀行</td>
+<td>L/C・荷為替決済</td>
+</tr>
+<tr>
+<td>保険会社</td>
+<td>海上保険</td>
+</tr>
+<tr>
+<td>商工会議所</td>
+<td>原産地証明書の発行</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="関係者間の情報流通">2-4-2 関係者間の情報流通</h3>
+<p>貿易実務では、これら関係者間で情報が流通する。主要な情報流通は以下の通りである。</p>
+<pre><code>輸出者
+  │
+  ├─ 契約・インボイス情報 ──→ 輸入者
+  ├─ 船積指図 ──→ フォワーダー・船会社
+  ├─ 通関依頼 ──→ 通関業者 ──→ 税関
+  ├─ 貨物搬入 ──→ 保税蔵置場
+  ├─ 保険付保依頼 ──→ 保険会社
+  └─ 原産地証明申請 ──→ 商工会議所
+
+船会社
+  ├─ ブッキング確認 ──→ 輸出者・フォワーダー
+  ├─ B/L発行 ──→ 輸出者
+  └─ 入出港手続き ──→ 税関・港湾管理者
+
+税関
+  └─ 輸出許可 ──→ 輸出者・通関業者</code></pre>
+<h3 id="naccsによる情報流通の電子化">2-4-3
+NACCSによる情報流通の電子化</h3>
+<p>NACCSが関与しない場合、これらの情報流通は電話・FAX・メール・紙書類で行われていた。NACCSの導入により、以下の変化が生じている。</p>
+<ul>
+<li><strong>同一情報の重複入力の削減</strong>：輸出者が登録した貨物情報を、通関業者・船会社・税関・港湾管理者が参照できる</li>
+<li><strong>情報伝達の即時性</strong>：紙・郵送に依存せず、電子的に即時共有される</li>
+<li><strong>処理状況の可視化</strong>：税関審査の状態、貨物の搬入状況、船積確認の状態などが関係者間で参照可能</li>
+<li><strong>書類発行の電子化</strong>：輸出許可通知書(E/P)などはNACCS上で電子的に取得可能</li>
+</ul>
+<h3 id="関係者構造がシステム設計に与える示唆">2-4-4
+関係者構造がシステム設計に与える示唆</h3>
+<p>貿易関連システムを設計する場合、<strong>自社の業務範囲と関係者との情報流通の両方を視野に入れる必要がある</strong>。自社内の業務効率化だけを考えると、自社システムとNACCSの接続ポイントのみに目が向きがちだが、実務上は以下の観点も不可欠である。</p>
+<ul>
+<li>輸出者・輸入者とのドキュメント授受(PDF・EDI等)</li>
+<li>船会社・フォワーダーとのブッキング・B/L情報連携</li>
+<li>通関業者との申告情報連携</li>
+<li>保税蔵置場との搬入搬出情報連携</li>
+</ul>
+<p>これらは、NACCSを介する場合と、NACCSを介さない(直接的な情報連携)場合が混在する。システム設計では、<strong>「NACCSで処理される情報」と「NACCSを介さず直接連携される情報」を切り分けて整理する</strong>必要がある。</p>
+<hr />
+
+<nav class="pager"><a class="prev" href="01_naccs.html">前へ<br>第1章 NACCSの基礎</a>
+<a class="home" href="index.html">目次へ戻る</a>
+<a class="next" href="03_usedcar_naccs.html">次へ<br>第3章 中古車輸出業界とNACCS</a></nav>
+</main>
+<footer class="footer">TWB Internal Knowledge / NACCS</footer>
+</div>
+</body>
+</html>
